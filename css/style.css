@@ -242,3 +242,174 @@ body {
         transition: none;
     }
 }
+
+body {
+    font-family: 'Manrope', sans-serif;
+    color: #1c1b1b;
+}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 120px 8% 40px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-content {
+    width: 55%;
+    position: relative;
+    z-index: 2;
+}
+.hero-visual {
+    width: 45%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a58b70;
+    box-shadow: 0 0 12px #c5a47e;
+}
+.hero h1 {
+    font-size: clamp(40px, 5.5vw, 100px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+.hero h1 span {
+    display: block;
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3em;
+}
+.hero-description {
+    max-width: 450px;
+    margin-top: 25px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #71675f;
+}
+
+.hero-portrait {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+    object-fit: contain;
+    mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    
+}
+.portrait-halo {
+    position: absolute;
+    width: 90%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 0 50px rgba(255, 255, 255, 0.8),
+        inset 0 0 40px rgba(255, 255, 255, 0.5);
+    z-index: 1;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+.primary-btn,
+.secondary-btn {
+    padding: 15px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.primary-btn {
+    background: #1c1b1b;
+    color: white;
+}
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid white;
+    color: #1c1b1b;
+    backdrop-filter: blur(10px);
+}
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* entrance anim */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        translate: 0 40px;
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+    }
+}
+@keyframes portraitReveal {
+    from {
+        opacity: 0;
+        translate: 40px 0;
+        scale: 0.96;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+@keyframes navbarReveal {
+    from {
+        opacity: 0;
+        translate: 0 -30px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.navbar {
+    animation: navbarReveal 1s ease both;
+}
+.hero-label {
+    animation: fadeUp 1s ease 0.2s both;
+}
+.hero h1 {
+    animation: fadeUp 1.2s ease 0.4s both;
+}
+.hero-description {
+    animation: fadeUp 1s ease 0.7s both;
+}
+.hero-buttons {
+    animation: fadeUp 1s ease 0.9s both;
+}
+.hero-visual {
+    animation: portraitReveal 1.5s ease 0.4s both;
+}
