@@ -32,3 +32,7 @@ moveGlass(document.querySelector(".nav-links .active"));
 window.addEventListener("resize", () => {
     moveGlass(document.querySelector(".nav-links .active"));
 });
+
+if (window.lucide) {
+    lucide.createIcons();
+}
