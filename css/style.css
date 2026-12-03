@@ -753,3 +753,54 @@ body {
     background: rgba(255, 255, 255, 0.5);
     transform: translateY(-5px);
 }
+
+/* About scroll anim */
+.reveal {
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1s ease;
+}
+.reveal-hidden {
+    opacity: 0;
+    filter: blur(5px);
+}
+.reveal-left.reveal-hidden {
+    transform: translateX(-60px);
+}
+.reveal-right.reveal-hidden {
+    transform: translateX(60px);
+}
+.reveal-up.reveal-hidden {
+    transform: translateY(60px);
+}
+.reveal-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+    filter: blur(0);
+}
+
+.about-story.reveal {
+    transition-delay: 0s;
+}
+.about-visual.reveal {
+    transition-delay: 0.2s;
+}
+.about-details.reveal {
+    transition-delay: 0.4s;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+}

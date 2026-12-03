@@ -36,3 +36,25 @@ window.addEventListener("resize", () => {
 if (window.lucide) {
     lucide.createIcons();
 }
+
+// about scroll anim
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove("reveal-hidden");
+                entry.target.classList.add("reveal-visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+    revealElements.forEach(element => {
+        element.classList.add("reveal-hidden");
+        revealObserver.observe(element);
+    });
+}
