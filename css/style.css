@@ -413,3 +413,115 @@ body {
 .hero-visual {
     animation: portraitReveal 1.5s ease 0.4s both;
 }
+
+/* about sec */
+.about-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 120px 6% 80px;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+}
+.about-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #fcf8f4 0%,
+        #f4eae1 45%,
+        #dfcdbd 100%
+    );
+}
+.about-glow {
+    position: absolute;
+    top: -30%;
+    left: -15%;
+    width: 100%;
+    height: 120%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 255, 255, 0.95),
+        transparent 70%
+    );
+}
+.about-container {
+    position: relative;
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    z-index: 2;
+}
+
+.about-silk {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    border-top: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 -10px 40px rgba(255, 255, 255, 0.5);
+}
+.about-silk-1 {
+    width: 150%;
+    height: 65%;
+    bottom: -35%;
+    left: -25%;
+    transform: rotate(-18deg);
+    background: linear-gradient(
+        180deg,
+        #fffaf5,
+        #e8d8c8,
+        #f7efe7
+    );
+}
+.about-silk-2 {
+    width: 130%;
+    height: 60%;
+    bottom: -38%;
+    left: 5%;
+    transform: rotate(-25deg);
+    background: linear-gradient(
+        180deg,
+        #fdf8f2,
+        #d9c3ae,
+        #f5e9dd
+    );
+}
+.about-silk-3 {
+    width: 90%;
+    height: 150%;
+    top: -30%;
+    right: -65%;
+    transform: rotate(40deg);
+    background: linear-gradient(
+        120deg,
+        #fffaf5,
+        #e5d3c2,
+        #d8c2ae
+    );
+}
+
+@keyframes aboutSilkFlow {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 25px -20px;
+    }
+}
+.about-silk-1 {
+    animation: aboutSilkFlow 16s ease-in-out infinite;
+}
+.about-silk-2 {
+    animation: aboutSilkFlow 22s ease-in-out infinite reverse;
+}
+.about-silk-3 {
+    animation: aboutSilkFlow 28s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-silk {
+        animation: none;
+    }
+}
