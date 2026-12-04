@@ -47,15 +47,43 @@ controls.enablePan = false;
 controls.target.set(0, 0.7, 0);
 controls.update();
 
-// Temporary test object
-const geometry = new THREE.BoxGeometry(2, 2, 2);
-const material = new THREE.MeshStandardMaterial({
-    color: 0xc5aa90,
-    metalness: 0.7,
-    roughness: 0.25
-});
-const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
+// Model loader
+let mixer;
+let cityModel;
+
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath(
+    "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/draco/gltf/"
+);
+
+const loader = new GLTFLoader();
+loader.setDRACOLoader(dracoLoader);
+
+loader.load(
+    "../assets/models/LittlestTokyo.glb",
+    (gltf) => {
+        cityModel = gltf.scene;
+        cityModel.position.set(1, 1, 0);
+        cityModel.scale.setScalar(0.01);
+        scene.add(cityModel);
+
+        mixer = new THREE.AnimationMixer(cityModel);
+        if (gltf.animations.length > 0) {
+            mixer.clipAction(gltf.animations[0]).play();
+        }
+        console.log("Littlest Tokyo loaded successfully!");
+    },
+    (progress) => {
+        if (progress.total > 0) {
+            console.log(
+                Math.round(progress.loaded / progress.total * 100) + "% loaded"
+            );
+        }
+    },
+    (error) => {
+        console.error("Error loading 3D model:", error);
+    }
+);
 
 // Responsive canvas
 const resizeObserver = new ResizeObserver(() => {
@@ -69,8 +97,13 @@ const resizeObserver = new ResizeObserver(() => {
 resizeObserver.observe(container);
 
 // Animation loop
+const clock = new THREE.Clock();
+
 renderer.setAnimationLoop(() => {
-    cube.rotation.y = performance.now() * 0.0005;
+    const delta = Math.min(clock.getDelta(), 0.05);
+    if (mixer) {
+        mixer.update(delta);
+    }
     controls.update();
     renderer.render(scene, camera);
 });
