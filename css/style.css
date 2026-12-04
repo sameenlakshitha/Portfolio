@@ -3228,3 +3228,35 @@ body.cursor-enabled .project-modal a {
         transform: none;
     }
 }
+
+/* ================= LIQUID GOLD WATERMARK ================= */
+.footer-watermark {
+    background: linear-gradient(
+        110deg,
+        rgba(146,119,93,0.10) 15%,
+        rgba(146,119,93,0.18) 35%,
+        #fffaf5 48%,
+        rgba(185,154,122,0.55) 54%,
+        rgba(146,119,93,0.10) 70%
+    );
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: liquidGoldSweep 6s ease-in-out infinite;
+}
+@keyframes liquidGoldSweep {
+    0%, 100% {
+        background-position: 100% 50%;
+    }
+    50% {
+        background-position: 0% 50%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .footer-watermark {
+        animation: none;
+        background-position: 50% 50%;
+    }
+}

@@ -101,3 +101,18 @@ function showToast(type, title, message) {
 }
 
 toastClose.addEventListener("click", hideToast);
+
+(() => {
+    const watermark = document.querySelector(".footer-watermark");
+    if (!watermark || !("IntersectionObserver" in window)) return;
+    watermark.style.animationPlayState = "paused";
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            watermark.style.animationPlayState =
+                entry.isIntersecting ? "running" : "paused";
+        });
+    }, {
+        threshold: 0.1
+    });
+    observer.observe(watermark);
+})();
