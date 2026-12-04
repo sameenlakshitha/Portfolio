@@ -2320,3 +2320,43 @@ html.intro-active:not(.intro-reveal) .hero-visual {
     }
 }
 
+/* Responsive Skills Section */
+@media (max-width: 992px) {
+    .skills-section {
+        padding: 100px 6% 60px;
+    }
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+    .skill-wide {
+        grid-column: span 2;
+    }
+}
+@media (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .skill-wide {
+        grid-column: span 1;
+    }
+    .skill-card {
+        padding: 25px;
+        min-height: auto;
+        border-radius: 25px;
+    }
+    .frontend-tags {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (max-width: 480px) {
+    .skill-card {
+        padding: 20px;
+    }
+    .frontend-tags {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .floating-symbol {
+        opacity: 0.15;
+    }
+}
