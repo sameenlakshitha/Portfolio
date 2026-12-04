@@ -2817,3 +2817,59 @@ html.intro-active:not(.intro-reveal) .hero-visual {
 body.modal-open {
     overflow: hidden;
 }
+
+@keyframes projectModalReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+@keyframes modalBackdropReveal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.project-modal[open] {
+    animation: projectModalReveal 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+.project-modal[open]::backdrop {
+    animation: modalBackdropReveal 0.5s ease both;
+}
+@media (max-width: 600px) {
+    .project-modal {
+        width: 94%;
+        max-height: 90dvh;
+        border-radius: 25px;
+    }
+    .modal-container {
+        padding: 15px;
+    }
+    .modal-preview {
+        border-radius: 18px;
+    }
+    .modal-features {
+        grid-template-columns: 1fr;
+    }
+    .modal-content {
+        padding: 20px 5px;
+    }
+    .modal-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-modal[open],
+    .project-modal[open]::backdrop {
+        animation: none;
+    }
+}
