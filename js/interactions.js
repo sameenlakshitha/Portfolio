@@ -24,3 +24,32 @@
         });
     });
 })();
+
+(() => {
+    const cards = document.querySelectorAll(
+        ".skill-card, .project-card, .info-card, .value-card"
+    );
+    const supported = window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    cards.forEach(card => {
+        card.classList.add("glass-reflection");
+        card.addEventListener("pointermove", event => {
+            if (!supported.matches || event.pointerType !== "mouse") return;
+            const rect = card.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            card.style.setProperty("--mouse-x", `${x}px`);
+            card.style.setProperty("--mouse-y", `${y}px`);
+            card.classList.add("reflection-active");
+        });
+        card.addEventListener("pointerleave", () => {
+            card.classList.remove("reflection-active");
+        });
+    });
+    supported.addEventListener("change", () => {
+        cards.forEach(card => {
+            card.classList.remove("reflection-active");
+        });
+    });
+})();

@@ -2896,3 +2896,33 @@ body.cursor-enabled .project-modal a {
         transition: none;
     }
 }
+
+/* Interactive glass reflection */
+.glass-reflection {
+    position: relative;
+    isolation: isolate;
+}
+.glass-reflection::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        circle 250px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.85),
+        rgba(255, 255, 255, 0.2) 40%,
+        transparent 75%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.5s ease;
+}
+.glass-reflection.reflection-active::before {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .glass-reflection::before {
+        display: none;
+    }
+}
