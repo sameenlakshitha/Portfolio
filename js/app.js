@@ -58,3 +58,7 @@ if ("IntersectionObserver" in window &&
         revealObserver.observe(element);
     });
 }
+
+if (window.lucide) {
+    lucide.createIcons();
+}

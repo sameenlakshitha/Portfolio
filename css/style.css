@@ -804,3 +804,226 @@ html {
         transition: none;
     }
 }
+
+/* skills set */
+.skills-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 120px 8%;
+    background: linear-gradient(145deg, #faf6f2, #e9dcd0);
+    overflow: hidden;
+}
+.skills-container {
+    position: relative;
+    max-width: 1300px;
+    margin: auto;
+}
+.skills-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+.skills-heading .about-label {
+    justify-content: center;
+}
+.skills-heading h2 {
+    font-size: clamp(45px, 5vw, 80px);
+    letter-spacing: -3px;
+    color: #29231e;
+}
+.skills-heading h2 span {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-weight: 500;
+    color: #a5876c;
+}
+.skills-heading p {
+    margin-top: 15px;
+    color: #71675f;
+}
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.skill-card {
+    min-height: 240px;
+    padding: 35px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.2));
+    border: 1px solid rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 15px 40px rgba(90,65,40,0.06);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.skill-wide {
+    grid-column: span 2;
+}
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(90,65,40,0.12);
+}
+.skill-card > svg {
+    width: 32px;
+    height: 32px;
+    color: #a5876c;
+    margin-bottom: 25px;
+}
+.skill-card h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #29231e;
+}
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.skill-tags span {
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: rgba(220,200,180,0.4);
+    color: #594536;
+    font-size: 12px;
+    font-weight: 600;
+}
+@media (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    .skill-wide {
+        grid-column: auto;
+    }
+    .skills-section {
+        padding: 100px 6%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skill-card {
+        transition: none;
+    }
+}
+
+/* ================= SKILLS BACKGROUND ================= */
+.skills-section {
+    isolation: isolate;
+}
+.skills-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(135deg, #fcf8f4, #e8d8c8);
+}
+.skills-grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(150,120,90,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150,120,90,0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: radial-gradient(ellipse, black 20%, transparent 85%);
+}
+
+.skills-silk {
+    position: absolute;
+    border-radius: 50%;
+    border-top: 2px solid rgba(255,255,255,0.9);
+    box-shadow: 0 -10px 40px rgba(255,255,255,0.6);
+    background: linear-gradient(
+        180deg,
+        #fffaf5,
+        #dcc6b1,
+        #f5eae0
+    );
+}
+.skills-silk-1 {
+    width: 110%;
+    height: 70%;
+    top: -45%;
+    left: -40%;
+    transform: rotate(-35deg);
+}
+.skills-silk-2 {
+    width: 150%;
+    height: 65%;
+    bottom: -40%;
+    right: -25%;
+    transform: rotate(-25deg);
+}
+.skills-silk-3 {
+    width: 120%;
+    height: 60%;
+    bottom: -45%;
+    right: -15%;
+    transform: rotate(-35deg);
+}
+
+.floating-symbol {
+    position: absolute;
+    font-family: monospace;
+    font-size: 65px;
+    font-weight: 600;
+    color: rgba(140,110,80,0.12);
+    user-select: none;
+    animation: symbolFloat 8s ease-in-out infinite;
+}
+.symbol-1 {
+    top: 15%;
+    left: 4%;
+}
+.symbol-2 {
+    top: 12%;
+    right: 6%;
+    animation-delay: -2s;
+}
+.symbol-3 {
+    bottom: 8%;
+    right: 5%;
+    animation-delay: -4s;
+}
+.symbol-4 {
+    bottom: 12%;
+    left: 5%;
+    animation-delay: -1s;
+}
+.symbol-5 {
+    top: 45%;
+    right: 2%;
+    animation-delay: -3s;
+}
+
+@keyframes symbolFloat {
+    0%, 100% {
+        translate: 0 0;
+        rotate: -5deg;
+    }
+    50% {
+        translate: 0 -25px;
+        rotate: 5deg;
+    }
+}
+@keyframes skillsSilkFlow {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 25px -20px;
+    }
+}
+.skills-silk-1 {
+    animation: skillsSilkFlow 18s ease-in-out infinite;
+}
+.skills-silk-2 {
+    animation: skillsSilkFlow 24s ease-in-out infinite;
+}
+.skills-silk-3 {
+    animation: skillsSilkFlow 30s ease-in-out infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+    .floating-symbol,
+    .skills-silk {
+        animation: none;
+    }
+}
