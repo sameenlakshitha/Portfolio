@@ -40,7 +40,7 @@
             label.textContent = "DRAG";
         }
         // Clickable project previews
-        else if (target.closest(".project-preview a, a.project-preview")) {
+        else if (target.closest("button.project-preview")) {
             cursor.classList.add("is-context");
             label.textContent = "VIEW";
         }

@@ -2600,3 +2600,57 @@ html.intro-active:not(.intro-reveal) .hero-visual {
         transition: none !important;
     }
 }
+
+/* ================= PROJECT PREVIEW INTERACTION ================= */
+.project-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    overflow: hidden;
+    cursor: pointer;
+    font-family: inherit;
+}
+.project-preview-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.9);
+    color: #29231e;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.project-preview:hover .project-preview-overlay,
+.project-preview:focus-visible .project-preview-overlay {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+.project-preview-overlay svg {
+    width: 16px;
+    height: 16px;
+}
+@media (hover: none) {
+    .project-preview-overlay {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-preview-overlay {
+        transition: none;
+    }
+}
