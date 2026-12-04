@@ -14,6 +14,24 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
+    <!-- intro -->
+    <script>
+        try {
+            if (
+                !sessionStorage.getItem("portfolioIntroSeen") &&
+                !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) {
+                document.documentElement.classList.add("intro-active");
+            }
+        } catch (error) {
+            document.documentElement.classList.remove("intro-active");
+        }
+        setTimeout(() => {
+            document.documentElement.classList.remove("intro-active", "intro-reveal");
+            window.dispatchEvent(new Event("intro-timeout"));
+        }, 10000);
+    </script>
+
     <!-- Three.js Import Map -->
     <script type="importmap">
 {
@@ -26,6 +44,19 @@
 </head>
 
 <body>
+    <!-- Cinematic Entrance -->
+    <div class="site-intro" id="siteIntro" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
+        <canvas id="introCanvas" aria-hidden="true"></canvas>
+        <div class="intro-caption">
+            <span class="intro-caption-line"></span>
+            <p>A DIGITAL EXPERIENCE</p>
+            <span class="intro-caption-line"></span>
+        </div>
+        <button class="intro-skip" id="introSkip" type="button">
+            Skip Intro <span>↗</span>
+        </button>
+    </div>
+
     <!-- Custom Liquid Glass Cursor -->
     <div class="custom-cursor" id="customCursor" aria-hidden="true">
         <div class="cursor-glass"></div>
@@ -447,10 +478,11 @@
     </header>
 
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/intro.js"></script>
     <script src="../js/app.js"></script>
     <script type="module" src="../js/contact-3d.js"></script>
     <script src="../js/cursor.js"></script>
-    
+
 </body>
 
 </html>

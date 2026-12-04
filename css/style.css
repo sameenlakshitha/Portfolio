@@ -2034,3 +2034,120 @@ html {
     font-size: 9px;
     letter-spacing: 2px;
 }
+
+/* ================= CINEMATIC ENTRANCE ================= */
+.site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: none;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 45% 35%,
+        #fffaf5,
+        #f0e2d5 50%,
+        #d5bba2 100%
+    );
+}
+html.intro-active .site-intro {
+    display: block;
+}
+.site-intro.canvas-ready {
+    background: transparent;
+}
+html.intro-active,
+html.intro-active body {
+    overflow: hidden;
+}
+#introCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.intro-caption {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: max-content;
+    transition: opacity 0.6s ease;
+}
+.intro-caption p {
+    font-family: "Manrope", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #92775d;
+}
+.intro-caption-line {
+    width: 45px;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #b99a7a,
+        transparent
+    );
+}
+.intro-skip {
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+    padding: 12px 22px;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #594536;
+    cursor: pointer;
+    transition: background 0.3s ease, opacity 0.5s ease;
+}
+.intro-skip:hover {
+    background: rgba(255,255,255,0.8);
+}
+.intro-skip span {
+    margin-left: 8px;
+}
+.site-intro.is-opening .intro-caption,
+.site-intro.is-opening .intro-skip {
+    opacity: 0;
+}
+body.cursor-enabled .site-intro,
+body.cursor-enabled .site-intro * {
+    cursor: default !important;
+}
+body.cursor-enabled .intro-skip,
+body.cursor-enabled .intro-skip * {
+    cursor: pointer !important;
+}
+/* Synchronize homepage entrance */
+html.intro-active:not(.intro-reveal) .navbar,
+html.intro-active:not(.intro-reveal) .hero-label,
+html.intro-active:not(.intro-reveal) .hero h1,
+html.intro-active:not(.intro-reveal) .hero-description,
+html.intro-active:not(.intro-reveal) .hero-buttons,
+html.intro-active:not(.intro-reveal) .hero-visual {
+    animation-play-state: paused !important;
+}
+@media (max-width: 600px) {
+    .intro-caption {
+        gap: 8px;
+        bottom: 15%;
+    }
+    .intro-caption p {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+    .intro-caption-line {
+        width: 20px;
+    }
+}
