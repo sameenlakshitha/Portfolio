@@ -26,6 +26,16 @@
 </head>
 
 <body>
+    <!-- Custom Liquid Glass Cursor -->
+    <div class="custom-cursor" id="customCursor" aria-hidden="true">
+        <div class="cursor-glass"></div>
+        <svg class="cursor-arrow" viewBox="0 0 32 32">
+            <path d="M5 4 L27 13 Q29 14 26 16 L17 19 L13 28 Q12 30 10 27 L4 7 Q3 3 5 4 Z" />
+        </svg>
+        <span class="cursor-label"></span>
+        <div class="cursor-ripple"></div>
+    </div>
+
     <div class="background">
         <div class="silk silk-1"></div>
         <div class="silk silk-2"></div>
@@ -439,6 +449,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="../js/app.js"></script>
     <script type="module" src="../js/contact-3d.js"></script>
+    <script src="../js/cursor.js"></script>
+    
 </body>
 
 </html>
