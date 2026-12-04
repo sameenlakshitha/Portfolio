@@ -1027,3 +1027,57 @@ html {
         animation: none;
     }
 }
+
+.skill-tags {
+    gap: 15px;
+}
+.skill-tags span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 85px;
+    padding: 18px 12px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: transform 0.4s ease, background 0.4s ease;
+}
+.skill-tags span i {
+    font-size: 35px;
+}
+.skill-tags span svg {
+    width: 35px;
+    height: 35px;
+    stroke-width: 1.5;
+    color: #92775d;
+}
+.skill-tags span:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 10px 25px rgba(100,75,50,0.1);
+}
+
+.skills-grid .reveal {
+    transition-delay: var(--reveal-delay, 0s);
+}
+.skills-grid .reveal-hidden:nth-child(1) {
+    --reveal-delay: 0s;
+}
+.skills-grid .reveal-hidden:nth-child(2) {
+    --reveal-delay: 0.15s;
+}
+.skills-grid .reveal-hidden:nth-child(3) {
+    --reveal-delay: 0.3s;
+}
+.skills-grid .reveal-hidden:nth-child(4) {
+    --reveal-delay: 0.45s;
+}
+.skills-grid .reveal-visible {
+    transform: none;
+}
+.skills-grid .reveal-visible:hover {
+    transform: translateY(-10px);
+}
+
