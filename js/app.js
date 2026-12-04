@@ -12,26 +12,32 @@ window.addEventListener("scroll", () => {
 //liquid glass nav
 const navLinks = document.querySelectorAll(".nav-links a");
 const glassIndicator = document.querySelector(".glass-indicator");
-
+const navSections = [...navLinks].map(link =>
+    document.querySelector(link.getAttribute("href"))
+);
 function moveGlass(link) {
     glassIndicator.style.width = link.offsetWidth + "px";
-    glassIndicator.style.transform =
-        `translateX(${link.offsetLeft}px)`;
+    glassIndicator.style.transform = `translateX(${link.offsetLeft}px)`;
 }
-navLinks.forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.forEach(item => {
-            item.classList.remove("active");
-        });
-        link.classList.add("active");
-        moveGlass(link);
+function updateActiveNav() {
+    let activeIndex = 0;
+    navSections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+            activeIndex = index;
+        }
     });
-});
-moveGlass(document.querySelector(".nav-links .active"));
-
-window.addEventListener("resize", () => {
-    moveGlass(document.querySelector(".nav-links .active"));
-});
+    if (window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        activeIndex = navLinks.length - 1;
+    }
+    navLinks.forEach(link => link.classList.remove("active"));
+    navLinks[activeIndex].classList.add("active");
+    moveGlass(navLinks[activeIndex]);
+}
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("resize", updateActiveNav);
+document.fonts.ready.then(updateActiveNav);
+updateActiveNav();
 
 if (window.lucide) {
     lucide.createIcons();
@@ -57,10 +63,6 @@ if ("IntersectionObserver" in window &&
         element.classList.add("reveal-hidden");
         revealObserver.observe(element);
     });
-}
-
-if (window.lucide) {
-    lucide.createIcons();
 }
 
 // email sender from Formspree
