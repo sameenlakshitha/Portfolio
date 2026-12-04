@@ -1595,3 +1595,19 @@ html {
     color: #71675f;
     font-size: 12px;
 }
+
+.contact-socials a {
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 22px;
+}
+.contact-socials a svg {
+    width: 22px;
+    height: 22px;
+}
+.contact-socials a:hover {
+    background: #29231e;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(41,35,30,0.15);
+}
