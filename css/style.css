@@ -2873,3 +2873,12 @@ body.modal-open {
         animation: none;
     }
 }
+
+body.cursor-enabled .project-modal,
+body.cursor-enabled .project-modal * {
+    cursor: auto !important;
+}
+body.cursor-enabled .project-modal button,
+body.cursor-enabled .project-modal a {
+    cursor: pointer !important;
+}
