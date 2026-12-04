@@ -39,12 +39,30 @@ scene.environment = environment.texture;
 roomEnvironment.dispose();
 pmremGenerator.dispose();
 
+// Cinematic lighting
+const warmLight = new THREE.DirectionalLight(0xffe4c4, 1.2);
+warmLight.position.set(5, 8, 5);
+scene.add(warmLight);
+
+const fillLight = new THREE.DirectionalLight(0xffffff, 0.6);
+fillLight.position.set(-5, 3, -5);
+scene.add(fillLight);
+
+const ambientLight = new THREE.AmbientLight(0xfff1e0, 0.3);
+scene.add(ambientLight);
+
 // Orbit controls
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enableZoom = false;
 controls.enablePan = false;
 controls.target.set(0, 0.7, 0);
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.6;
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minPolarAngle = Math.PI / 6;
+controls.maxPolarAngle = Math.PI / 2.1;
 controls.update();
 
 // Model loader
@@ -98,12 +116,15 @@ resizeObserver.observe(container);
 
 // Animation loop
 const clock = new THREE.Clock();
-
 renderer.setAnimationLoop(() => {
     const delta = Math.min(clock.getDelta(), 0.05);
+    const elapsed = clock.elapsedTime;
     if (mixer) {
         mixer.update(delta);
     }
-    controls.update();
+    if (cityModel) {
+        cityModel.position.y = 1 + Math.sin(elapsed * 0.8) * 0.12;
+    }
+    controls.update(delta);
     renderer.render(scene, camera);
 });

@@ -1665,3 +1665,16 @@ html {
 .model-credit a:hover {
     text-decoration: underline;
 }
+
+.model-glow {
+    width: 90%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+        circle,
+        rgba(255, 250, 240, 0.85),
+        rgba(197, 170, 144, 0.2) 45%,
+        transparent 70%
+    );
+    filter: blur(40px);
+    pointer-events: none;
+}
