@@ -2151,3 +2151,102 @@ html.intro-active:not(.intro-reveal) .hero-visual {
         width: 20px;
     }
 }
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Laptop */
+@media (max-width: 1200px) {
+    .hero {
+        padding: 120px 6% 40px;
+    }
+    .hero h1 {
+        font-size: clamp(40px, 5.5vw, 80px);
+    }
+    .hero-portrait {
+        max-width: 500px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 150px 6% 40px;
+        gap: 40px;
+    }
+    .hero-content {
+        width: 100%;
+    }
+    .hero-label {
+        justify-content: center;
+    }
+    .hero h1 {
+        font-size: clamp(45px, 8vw, 80px);
+    }
+    .hero-description {
+        margin: 25px auto;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-visual {
+        width: 75%;
+    }
+    .hero-portrait {
+        max-width: 450px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero {
+        padding: 120px 5% 30px;
+        gap: 30px;
+        min-height: 100svh;
+    }
+    .hero h1 {
+        font-size: clamp(32px, 8.5vw, 60px);
+        letter-spacing: -2px;
+    }
+    .hero-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 350px;
+    }
+    .hero-visual {
+        width: 100%;
+    }
+    .hero-portrait {
+        width: 100%;
+        max-width: 350px;
+    }
+    .hero-buttons {
+        gap: 10px;
+    }
+    .hero-buttons a {
+        padding: 12px 20px;
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .hero {
+        padding: 110px 5% 25px;
+    }
+    .hero-portrait {
+        max-width: 300px;
+    }
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+    .hero-description {
+        font-size: 13px;
+    }
+}
