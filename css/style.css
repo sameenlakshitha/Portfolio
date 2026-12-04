@@ -3087,3 +3087,37 @@ body.cursor-enabled .project-modal a {
         animation: none;
     }
 }
+
+/* ================= EVOLVE BRAND IDENTITY ================= */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Manrope", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #29231e;
+    text-decoration: none;
+}
+.brand-symbol {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    fill: #b99a7a;
+    transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.brand-dot {
+    color: #b99a7a;
+}
+.logo:hover .brand-symbol {
+    transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+    .brand-symbol {
+        transition: none;
+    }
+    .logo:hover .brand-symbol {
+        transform: none;
+    }
+}
