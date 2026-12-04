@@ -2360,3 +2360,47 @@ html.intro-active:not(.intro-reveal) .hero-visual {
         opacity: 0.15;
     }
 }
+
+/* Responsive Projects Section */
+@media (max-width: 992px) {
+    .projects-section {
+        padding: 100px 6% 60px;
+    }
+    .project-card {
+        padding: 15px;
+    }
+    .project-content {
+        padding: 20px;
+        min-width: 0;
+    }
+}
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+    .project-card {
+        display: flex;
+        flex-direction: column;
+        grid-column: auto;
+        border-radius: 25px;
+        min-width: 0;
+    }
+    .project-preview {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 18px;
+    }
+    .project-content h3 {
+        font-size: 26px;
+    }
+    .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .project-links a {
+        font-size: 12px;
+        padding: 12px 16px;
+    }
+}
