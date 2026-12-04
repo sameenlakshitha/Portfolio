@@ -3121,3 +3121,110 @@ body.cursor-enabled .project-modal a {
         transform: none;
     }
 }
+
+/* ================= EVOLVE FOOTER BRANDING ================= */
+.portfolio-footer {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 0;
+}
+.footer-brand .logo {
+    font-size: 32px;
+}
+.footer-brand .brand-symbol {
+    width: 28px;
+    height: 28px;
+}
+.footer-signature {
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(22px, 3vw, 35px);
+    font-style: italic;
+    font-weight: 500;
+    color: #92775d;
+    margin: 15px 0 10px;
+}
+.footer-brand p {
+    font-size: 12px;
+    color: #71675f;
+}
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+}
+.footer-socials {
+    display: flex;
+    gap: 10px;
+}
+.footer-socials a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    border: 1px solid rgba(255,255,255,0.9);
+    color: #594536;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+.footer-socials a:hover {
+    transform: translateY(-5px);
+    background: white;
+}
+.footer-socials svg {
+    width: 18px;
+    height: 18px;
+}
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: #29231e;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+.back-to-top svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.3s ease;
+}
+.back-to-top:hover svg {
+    transform: translateY(-3px);
+}
+.footer-watermark {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(70px, 22vw, 350px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.08em;
+    text-align: center;
+    color: rgba(146,119,93,0.12);
+    margin-top: 40px;
+    user-select: none;
+    pointer-events: none;
+}
+@media (max-width: 768px) {
+    .footer-right {
+        align-items: flex-start;
+        margin-top: 15px;
+    }
+    .footer-watermark {
+        margin-top: 30px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .footer-socials a,
+    .back-to-top svg {
+        transition: none;
+    }
+    .footer-socials a:hover,
+    .back-to-top:hover svg {
+        transform: none;
+    }
+}
