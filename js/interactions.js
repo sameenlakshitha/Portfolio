@@ -53,3 +53,24 @@
         });
     });
 })();
+
+
+(() => {
+    const headings = document.querySelectorAll(".cinematic-heading");
+    if (!("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("text-reveal-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.25
+    });
+    headings.forEach(heading => {
+        heading.classList.add("text-reveal-ready");
+        observer.observe(heading);
+    });
+})();

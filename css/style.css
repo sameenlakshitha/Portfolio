@@ -2926,3 +2926,48 @@ body.cursor-enabled .project-modal a {
         display: none;
     }
 }
+
+/* animation texts */
+.text-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+}
+.text-reveal-ready .text-mask-inner {
+    display: block;
+    transform: translateY(110%);
+    opacity: 0;
+    transition:
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s ease;
+}
+.text-reveal-ready.text-reveal-visible .text-mask-inner {
+    transform: translateY(0);
+    opacity: 1;
+}
+.text-mask:nth-child(2) .text-mask-inner {
+    transition-delay: 0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+    .text-reveal-ready .text-mask-inner {
+        transform: none;
+        opacity: 1;
+        transition: none;
+    }
+}
+
+.cinematic-heading .text-mask,
+.cinematic-heading .text-mask-inner {
+    display: block;
+    font-family: inherit;
+    font-style: normal;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+}
+.cinematic-heading em {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-weight: 500;
+    color: #a5876c;
+}
