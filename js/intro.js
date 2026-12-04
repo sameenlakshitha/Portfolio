@@ -18,8 +18,8 @@
     let startTime;
     let finished = false;
 
-    const TOTAL_DURATION = 5650;
-    const PORTAL_START = 4750;
+    const TOTAL_DURATION = 6800;
+    const PORTAL_START = 5500;
 
     const palette = [
         "#987b62",
@@ -373,12 +373,13 @@
             } else if (time < 4350) {
                 drawParticles(3, 3, 1);
 
+            } else if (time < 5050) {
+                // Create transforms into the sparkle
+                drawParticles(3, 0, (time - 4350) / 700);
+
             } else if (time < PORTAL_START) {
-                // Signature transforms back into the sparkle
-                drawParticles(
-                    3, 0,
-                    (time - 4350) / (PORTAL_START - 4350)
-                );
+                // Hold the final sparkle
+                drawParticles(0, 0, 1);
 
             } else {
                 // Reveal the actual homepage
