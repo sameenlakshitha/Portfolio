@@ -139,6 +139,7 @@
         const count = width < 600 ? 1000 : 2200;
 
         shapes = [
+            sampleShape("sparkle", count),
             sampleShape("Imagine", count),
             sampleShape("Design.", count),
             sampleShape("Create.", count),
