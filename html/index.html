@@ -14,6 +14,15 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+}
+</script>
 </head>
 
 <body>
@@ -378,12 +387,7 @@
             </div>
             <div class="contact-visual reveal reveal-right">
                 <div class="model-glow"></div>
-                <div id="three-container">
-                    <div class="model-placeholder">
-                        <i data-lucide="box"></i>
-                        <p>INTERACTIVE 3D WORLD</p>
-                    </div>
-                </div>
+                <div id="three-container"></div>
             </div>
         </div>
     </section>
@@ -429,6 +433,7 @@
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="../js/app.js"></script>
+    <script type="module" src="../js/contact-3d.js"></script>
 </body>
 
 </html>
