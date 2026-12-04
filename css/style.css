@@ -2490,3 +2490,33 @@ html.intro-active:not(.intro-reveal) .hero-visual {
         line-height: 1.8;
     }
 }
+
+/* Mobile Navigation */
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+.menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: #29231e;
+    border-radius: 5px;
+    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.navbar.menu-open .menu-toggle span:nth-child(1) {
+    transform: translateY(4px) rotate(45deg);
+}
+.navbar.menu-open .menu-toggle span:nth-child(2) {
+    transform: translateY(-4px) rotate(-45deg);
+}

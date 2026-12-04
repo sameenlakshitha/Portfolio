@@ -472,8 +472,8 @@
     </footer>
 
     <header class="navbar">
-        <a href="#home" class="logo">S.</a>
-        <nav class="nav-links">
+        <a href="#home" class="logo">Evolve.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
             <div class="glass-indicator"></div>
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
@@ -482,6 +482,11 @@
             <a href="#contact">Contact</a>
         </nav>
         <a href="#contact" class="talk-btn">Let's Talk ↗</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"
+            aria-controls="navLinks">
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <script src="https://unpkg.com/lucide@latest"></script>
