@@ -2250,3 +2250,73 @@ html.intro-active:not(.intro-reveal) .hero-visual {
         font-size: 13px;
     }
 }
+
+/* Responsive About Section */
+@media (max-width: 1200px) {
+    .about-container {
+        gap: 25px;
+    }
+    .about-portrait-frame {
+        height: 420px;
+    }
+}
+@media (max-width: 992px) {
+    .about-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+    .about-details {
+        grid-column: 1 / -1;
+    }
+    .about-section {
+        padding: 100px 6% 60px;
+    }
+}
+@media (max-width: 768px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .about-story {
+        text-align: center;
+    }
+    .about-story .about-label {
+        justify-content: center;
+    }
+    .about-divider {
+        margin-inline: auto;
+    }
+    .about-title {
+        font-size: clamp(36px, 9vw, 60px);
+        letter-spacing: -2px;
+    }
+    .about-description {
+        font-size: 14px;
+    }
+    .about-visual {
+        width: 100%;
+        max-width: 360px;
+        margin-inline: auto;
+    }
+    .about-portrait-frame {
+        height: 420px;
+        margin-inline: auto;
+        transform: none;
+    }
+    .about-details {
+        grid-column: auto;
+        min-width: 0;
+    }
+}
+@media (max-width: 480px) {
+    .about-portrait-frame {
+        height: 350px;
+    }
+    .about-values {
+        gap: 8px;
+    }
+    .value-card {
+        padding: 12px 8px;
+    }
+}
+
