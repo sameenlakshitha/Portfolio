@@ -2882,3 +2882,17 @@ body.cursor-enabled .project-modal button,
 body.cursor-enabled .project-modal a {
     cursor: pointer !important;
 }
+
+/* Magnetic btns */
+.magnetic-btn {
+    transition: translate 0.3s cubic-bezier(0.22,1,0.36,1),
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .magnetic-btn {
+        translate: none !important;
+        transition: none;
+    }
+}
