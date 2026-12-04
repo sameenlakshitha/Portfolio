@@ -1251,3 +1251,57 @@ html {
         min-height: 200px;
     }
 }
+
+/* ================= PROJECT ARTWORK ================= */
+.project-preview {
+    min-height: 0;
+    background: #eee2d5;
+    isolation: isolate;
+}
+.project-preview img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.9s cubic-bezier(0.22,1,0.36,1);
+}
+.project-card:hover .project-preview img {
+    transform: scale(1.06);
+}
+.project-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 25px rgba(255,255,255,0.15);
+    pointer-events: none;
+}
+.project-card {
+    transition: translate 0.5s ease, box-shadow 0.5s ease;
+}
+.project-card.reveal-visible:hover {
+    translate: 0 -6px;
+    box-shadow: 0 25px 60px rgba(90,65,40,0.15);
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-preview img,
+    .project-card {
+        transition: none;
+    }
+    .project-card.reveal-visible:hover {
+        translate: none;
+    }
+    .project-card:hover .project-preview img {
+        transform: none;
+    }
+}
+
+.projects-section {
+    isolation: isolate;
+}
+.projects-container {
+    position: relative;
+    z-index: 1;
+}
