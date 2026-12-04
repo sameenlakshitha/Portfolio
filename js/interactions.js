@@ -74,3 +74,30 @@
         observer.observe(heading);
     });
 })();
+
+const glassToast = document.getElementById("glassToast");
+const toastClose = document.getElementById("toastClose");
+let toastTimer;
+
+function hideToast() {
+    glassToast.classList.remove("show");
+    clearTimeout(toastTimer);
+}
+
+function showToast(type, title, message) {
+    clearTimeout(toastTimer);
+    glassToast.classList.remove("show", "success", "error");
+    document.getElementById("toastTitle").textContent = title;
+    document.getElementById("toastMessage").textContent = message;
+    document.getElementById("toastIcon").innerHTML =
+        type === "success"
+            ? '<i data-lucide="check-circle"></i>'
+            : '<i data-lucide="alert-circle"></i>';
+    glassToast.classList.add(type);
+    void glassToast.offsetWidth;
+    glassToast.classList.add("show");
+    if (window.lucide) lucide.createIcons();
+    toastTimer = setTimeout(hideToast, 5000);
+}
+
+toastClose.addEventListener("click", hideToast);

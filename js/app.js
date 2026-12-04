@@ -87,12 +87,20 @@ contactForm.addEventListener("submit", async (event) => {
         if (!response.ok) {
             throw new Error("Message failed");
         }
-        formStatus.textContent = "Message sent successfully!";
-        formStatus.style.color = "#43845b";
+        formStatus.textContent = "";
+        showToast(
+            "success",
+            "Message sent!",
+            "Thanks for reaching out. I'll get back to you soon."
+        );
         contactForm.reset();
     } catch (error) {
-        formStatus.textContent = "Unable to send. Please try again.";
-        formStatus.style.color = "#b94a48";
+        formStatus.textContent = "";
+        showToast(
+            "error",
+            "Something went wrong",
+            "Unable to send your message. Please try again."
+        );
     } finally {
         sendBtn.disabled = false;
     }
