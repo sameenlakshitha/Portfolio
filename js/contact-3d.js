@@ -25,7 +25,7 @@ const renderer = new THREE.WebGLRenderer({
     alpha: true
 });
 renderer.setSize(container.clientWidth, container.clientHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.setClearColor(0x000000, 0);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
@@ -114,11 +114,15 @@ const resizeObserver = new ResizeObserver(() => {
 });
 resizeObserver.observe(container);
 
-// Animation loop
-const clock = new THREE.Clock();
-renderer.setAnimationLoop(() => {
+// Optimized animation loop
+const clock = new THREE.Clock(false);
+let elapsed = 0;
+let isVisible = false;
+let isRendering = false;
+
+function animate() {
     const delta = Math.min(clock.getDelta(), 0.05);
-    const elapsed = clock.elapsedTime;
+    elapsed += delta;
     if (mixer) {
         mixer.update(delta);
     }
@@ -127,4 +131,43 @@ renderer.setAnimationLoop(() => {
     }
     controls.update(delta);
     renderer.render(scene, camera);
+}
+
+// Start rendering
+function startRendering() {
+    if (isRendering) return;
+    isRendering = true;
+    clock.start();
+    renderer.setAnimationLoop(animate);
+}
+
+// Stop rendering
+function stopRendering() {
+    if (!isRendering) return;
+    isRendering = false;
+    renderer.setAnimationLoop(null);
+    clock.stop();
+}
+
+function updateRendering() {
+    if (isVisible && !document.hidden) {
+        startRendering();
+    } else {
+        stopRendering();
+    }
+}
+
+// Detect model visibility
+const modelObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        isVisible = entry.isIntersecting;
+        updateRendering();
+    });
+}, {
+    threshold: 0.1
 });
+
+modelObserver.observe(container);
+
+// Pause when switching browser tabs
+document.addEventListener("visibilitychange", updateRendering);
