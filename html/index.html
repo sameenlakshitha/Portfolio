@@ -59,7 +59,7 @@
             <div class="about-silk about-silk-3"></div>
         </div>
         <div class="about-container">
-            <div class="about-story reveal reveal-leftabout-story">
+            <div class="about-story reveal reveal-left">
                 <div class="about-label">
                     <span class="status-dot"></span>
                     ABOUT ME
@@ -332,57 +332,59 @@
     </section>
 
     <section class="contact-section" id="contact">
-    <div class="skills-background" aria-hidden="true">
-        <div class="skills-silk skills-silk-1"></div>
-        <div class="skills-silk skills-silk-2"></div>
-        <div class="skills-silk skills-silk-3"></div>
-    </div>
-    <div class="contact-container">
-        <div class="contact-content reveal reveal-left">
-            <div class="about-label">
-                <span class="status-dot"></span>
-                GET IN TOUCH
-            </div>
-            <h2>Let's Build Something <span>Together.</span></h2>
-            <p class="contact-description">
-                Have an idea, an opportunity or just want to say hello?
-                I'd love to hear from you.
-            </p>
-            <form class="contact-form" id="contactForm">
-                <div class="contact-input-row">
-                    <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
-                    <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
-                </div>
-                <input type="text" name="subject" placeholder="Subject" aria-label="Subject" required>
-                <textarea name="message" placeholder="Your message" aria-label="Your message" rows="5" required></textarea>
-                <button type="submit" class="send-btn" disabled>
-                    Send Message
-                    <i data-lucide="arrow-up-right"></i>
-                </button>
-            </form>
-            <div class="contact-socials">
-                <a href="https://github.com/sameenlakshitha" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <i data-lucide="github"></i>
-                </a>
-                <button type="button" aria-label="LinkedIn" disabled>
-                    <i data-lucide="linkedin"></i>
-                </button>
-                <button type="button" aria-label="Email" disabled>
-                    <i data-lucide="mail"></i>
-                </button>
-            </div>
+        <div class="skills-background" aria-hidden="true">
+            <div class="skills-silk skills-silk-1"></div>
+            <div class="skills-silk skills-silk-2"></div>
+            <div class="skills-silk skills-silk-3"></div>
         </div>
-        <div class="contact-visual reveal reveal-right">
-            <div class="model-glow"></div>
-            <div id="three-container">
-                <div class="model-placeholder">
-                    <i data-lucide="box"></i>
-                    <p>INTERACTIVE 3D WORLD</p>
+        <div class="contact-container">
+            <div class="contact-content reveal reveal-left">
+                <div class="about-label">
+                    <span class="status-dot"></span>
+                    GET IN TOUCH
+                </div>
+                <h2>Let's Build Something <span>Together.</span></h2>
+                <p class="contact-description">
+                    Have an idea, an opportunity or just want to say hello?
+                    I'd love to hear from you.
+                </p>
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/mjyrbaon" method="POST">
+                    <div class="contact-input-row">
+                        <input type="text" name="name" placeholder="Your name" required>
+                        <input type="email" name="email" placeholder="Your email" required>
+                    </div>
+                    <input type="text" name="subject" placeholder="Subject" required>
+                    <textarea name="message" placeholder="Your message" rows="5" required></textarea>
+                    <button type="submit" class="send-btn">
+                        Send Message
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+                    <p id="formStatus" class="form-status" role="status"></p>
+                </form>
+                <div class="contact-socials">
+                    <a href="https://github.com/sameenlakshitha" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub">
+                        <i data-lucide="github"></i>
+                    </a>
+                    <button type="button" aria-label="LinkedIn" disabled>
+                        <i data-lucide="linkedin"></i>
+                    </button>
+                    <button type="button" aria-label="Email" disabled>
+                        <i data-lucide="mail"></i>
+                    </button>
                 </div>
             </div>
+            <div class="contact-visual reveal reveal-right">
+                <div class="model-glow"></div>
+                <div id="three-container">
+                    <div class="model-placeholder">
+                        <i data-lucide="box"></i>
+                        <p>INTERACTIVE 3D WORLD</p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <header class="navbar">
         <a href="#home" class="logo">S.</a>
@@ -398,7 +400,6 @@
     </header>
 
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="../js/app.js"></script>
     <script src="../js/app.js"></script>
 </body>
 

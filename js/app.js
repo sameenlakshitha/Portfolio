@@ -62,3 +62,36 @@ if ("IntersectionObserver" in window &&
 if (window.lucide) {
     lucide.createIcons();
 }
+
+// email sender from Formspree
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const sendBtn = contactForm.querySelector(".send-btn");
+
+contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    sendBtn.disabled = true;
+    formStatus.textContent = "Sending your message...";
+    formStatus.style.color = "#92775d";
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: {
+                Accept: "application/json"
+            }
+        });
+        if (!response.ok) {
+            throw new Error("Message failed");
+        }
+        formStatus.textContent = "Message sent successfully!";
+        formStatus.style.color = "#43845b";
+        contactForm.reset();
+    } catch (error) {
+        formStatus.textContent = "Unable to send. Please try again.";
+        formStatus.style.color = "#b94a48";
+    } finally {
+        sendBtn.disabled = false;
+    }
+});
