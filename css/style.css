@@ -1611,3 +1611,38 @@ html {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(41,35,30,0.15);
 }
+
+/* ================= SEAMLESS SECTION TRANSITIONS ================= */
+.about-section,
+.skills-section,
+.projects-section,
+.contact-section {
+    background: transparent;
+}
+.about-background,
+.skills-background {
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 140px,
+        black calc(100% - 140px),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 140px,
+        black calc(100% - 140px),
+        transparent 100%
+    );
+}
+
+.portfolio-footer {
+    border-top: none;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #f5ede5 140px,
+        #e2d1c1 100%
+    );
+}
