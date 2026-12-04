@@ -296,9 +296,13 @@
 
                 <!-- StaffFlow -->
                 <article class="project-card featured-project reveal reveal-up">
-                    <div class="project-preview staffflow-preview">
-                        <img src="../assets/images/staffflow.png" alt="StaffFlow project artwork" loading="lazy">
-                    </div>
+                    <button class="project-preview" data-project="staffflow" type="button">
+                        <img src="../assets/images/staffflow.png" alt="StaffFlow project" loading="lazy">
+                        <span class="project-preview-overlay">
+                            Explore Project
+                            <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </button>
                     <div class="project-content">
                         <span class="project-number">01 / FEATURED PROJECT</span>
                         <h3>StaffFlow.</h3>
@@ -331,10 +335,13 @@
 
                 <!-- GrillMaster -->
                 <article class="project-card reveal reveal-up">
-                    <div class="project-preview grillmaster-preview">
-                        <img src="../assets/images/grillmaster.png" alt="GrillMaster POS project artwork"
-                            loading="lazy">
-                    </div>
+                    <button class="project-preview" data-project="grillmaster" type="button">
+                        <img src="../assets/images/grillmaster.png" alt="GrillMaster project" loading="lazy">
+                        <span class="project-preview-overlay">
+                            Explore Project
+                            <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </button>
                     <div class="project-content">
                         <span class="project-number">02 / WEB APPLICATION</span>
                         <h3>GrillMaster.</h3>
@@ -361,9 +368,13 @@
 
                 <!-- The Tiebreaker -->
                 <article class="project-card reveal reveal-up">
-                    <div class="project-preview tiebreaker-preview">
-                        <img src="../assets/images/tiebreaker.png" alt="The Tiebreaker project artwork" loading="lazy">
-                    </div>
+                    <button class="project-preview" data-project="tiebreaker" type="button">
+                        <img src="../assets/images/tiebreaker.png" alt="The Tiebreaker project" loading="lazy">
+                        <span class="project-preview-overlay">
+                            Explore Project
+                            <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </button>
                     <div class="project-content">
                         <span class="project-number">03 / AI APPLICATION</span>
                         <h3>The Tiebreaker.</h3>
@@ -488,6 +499,35 @@
             <span></span>
         </button>
     </header>
+
+    <!-- Project Case Study Modal -->
+    <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+        <div class="modal-container">
+            <div class="modal-topbar">
+                <span class="modal-label">
+                    <span class="status-dot"></span>
+                    PROJECT CASE STUDY
+                </span>
+                <button class="modal-close" id="modalClose" type="button" aria-label="Close project">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-preview">
+                <img id="modalImage" alt="">
+            </div>
+            <div class="modal-content">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                <div class="modal-divider"></div>
+                <h3>Key Features</h3>
+                <div class="modal-features" id="modalFeatures"></div>
+                <h3>Technology Stack</h3>
+                <div class="modal-technologies" id="modalTechnologies"></div>
+                <div class="modal-links" id="modalLinks"></div>
+            </div>
+        </div>
+    </dialog>
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="../js/intro.js"></script>
