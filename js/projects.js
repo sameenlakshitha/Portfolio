@@ -2,7 +2,7 @@ const projectData = {
     staffflow: {
         title: "StaffFlow",
         category: "Employee Management System",
-        image: "../assets/images/staffflow.png",
+        image: "./assets/images/staffflow.png",
         description: "A modern employee management platform designed to simplify workforce administration, employee records and departmental operations through an intuitive dashboard.",
         features: [
             "Employee CRUD Operations",
@@ -22,7 +22,7 @@ const projectData = {
     grillmaster: {
         title: "GrillMaster",
         category: "Point of Sale System",
-        image: "../assets/images/grillmaster.png",
+        image: "./assets/images/grillmaster.png",
         description: "A restaurant point of sale system designed to simplify customer orders, product management and billing through a modern and user-friendly interface.",
         features: [
             "Product Management",
@@ -41,7 +41,7 @@ const projectData = {
     tiebreaker: {
         title: "The Tiebreaker",
         category: "AI Decision Intelligence",
-        image: "../assets/images/tiebreaker.png",
+        image: "./assets/images/tiebreaker.png",
         description: "An AI-powered decision intelligence platform designed to help users evaluate alternatives and make informed decisions through interactive analysis.",
         features: [
             "AI-Powered Analysis",

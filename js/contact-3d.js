@@ -78,7 +78,7 @@ const loader = new GLTFLoader();
 loader.setDRACOLoader(dracoLoader);
 
 loader.load(
-    "../assets/models/LittlestTokyo.glb",
+    "./assets/models/LittlestTokyo.glb",
     (gltf) => {
         cityModel = gltf.scene;
         cityModel.position.set(1, 1, 0);
